@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Acceso Administrador · Caminantes por Colombia</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --blue:        #0C3B6E;
+      --blue-mid:    #1565C0;
+      --blue-light:  #E3F0FF;
+      --blue-dark:   #0A1929;
+      --yellow:      #F5A623;
+      --yellow-light:#FFF8E7;
+      --red:         #C62828;
+      --red-light:   #FFEBEE;
+      --green:       #1D9E75;
+      --green-light: #E7F7EC;
+      --black:       #1A1A1A;
+      --white:       #FFFFFF;
+      --gray-bg:     #F4F6F9;
+      --gray-mid:    #6B7280;
+      --gray-border: #E5E7EB;
+      --font-display:'Syne', sans-serif;
+      --font-body:   'DM Sans', sans-serif;
+      --radius-md:   10px;
+      --radius-lg:   16px;
+      --shadow-lg:   0 12px 40px rgba(12,59,110,0.18);
+    }
+
+    body {
+      font-family: var(--font-body);
+      background: var(--blue-dark);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* ── Fondo decorativo ── */
+    .bg-pattern {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .bg-pattern::before {
+      content: '';
+      position: absolute;
+      top: -120px; right: -120px;
+      width: 500px; height: 500px;
+      background: radial-gradient(circle, rgba(21,101,192,0.35) 0%, transparent 70%);
+      border-radius: 50%;
+    }
+    .bg-pattern::after {
+      content: '';
+      position: absolute;
+      bottom: -100px; left: -80px;
+      width: 400px; height: 400px;
+      background: radial-gradient(circle, rgba(245,166,35,0.15) 0%, transparent 70%);
+      border-radius: 50%;
+    }
+    .bg-line {
+      position: fixed;
+      top: 0; left: 50%;
+      width: 1px; height: 100%;
+      background: rgba(255,255,255,0.03);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ── Contenedor principal ── */
+    .login-wrapper {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 440px;
+      padding: 24px 16px;
+    }
+
+    /* ── Logo superior ── */
+    .login-brand {
+      text-align: center;
+      margin-bottom: 32px;
+    }
+    .brand-icon {
+      width: 56px; height: 56px;
+      background: linear-gradient(135deg, var(--blue-mid), var(--blue));
+      border-radius: 14px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 14px;
+      box-shadow: 0 8px 24px rgba(21,101,192,0.4);
+    }
+    .brand-icon i {
+      font-size: 1.6rem;
+      color: var(--white);
+    }
+    .brand-name {
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--white);
+      letter-spacing: -0.02em;
+    }
+    .brand-name span { color: var(--yellow); }
+    .brand-sub {
+      font-size: 0.72rem;
+      color: rgba(255,255,255,0.4);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-top: 3px;
+    }
+
+    /* ── Tarjeta de login ── */
+    .login-card {
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-lg);
+      overflow: hidden;
+    }
+
+    .login-card-header {
+      background: linear-gradient(135deg, var(--blue-dark) 0%, var(--blue) 100%);
+      padding: 28px 32px 24px;
+      border-bottom: 3px solid var(--yellow);
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .login-card-header-icon {
+      width: 42px; height: 42px;
+      background: rgba(255,255,255,0.1);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .login-card-header-icon i {
+      font-size: 1.25rem;
+      color: var(--yellow);
+    }
+    .login-card-header-text h1 {
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--white);
+    }
+    .login-card-header-text p {
+      font-size: 0.72rem;
+      color: rgba(255,255,255,0.5);
+      margin-top: 2px;
+    }
+
+    .login-card-body {
+      padding: 32px;
+    }
+
+    /* ── Formulario ── */
+    .form-group {
+      margin-bottom: 20px;
+    }
+    .form-label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--blue-dark);
+      margin-bottom: 7px;
+      letter-spacing: 0.01em;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .form-label i { font-size: 0.82rem; color: var(--blue-mid); opacity: 0.85; }
+    .input-wrap {
+      position: relative;
+    }
+    .input-icon {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--gray-mid);
+      font-size: 1rem;
+      pointer-events: none;
+      transition: color 0.2s;
+    }
+    .form-input {
+      width: 100%;
+      padding: 11px 12px 11px 38px;
+      border: 1.5px solid var(--gray-border);
+      border-radius: var(--radius-md);
+      font-family: var(--font-body);
+      font-size: 0.85rem;
+      color: var(--black);
+      background: var(--gray-bg);
+      outline: none;
+      transition: border-color 0.2s, background 0.2s, box-shadow 0.2s;
+    }
+    .form-input:focus {
+      border-color: var(--blue-mid);
+      background: var(--white);
+      box-shadow: 0 0 0 3px rgba(21,101,192,0.1);
+    }
+    .form-input:focus + .input-icon,
+    .input-wrap:focus-within .input-icon {
+      color: var(--blue-mid);
+    }
+
+    /* ── Toggle contraseña ── */
+    .toggle-pass {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: var(--gray-mid);
+      font-size: 1rem;
+      padding: 2px;
+      transition: color 0.2s;
+    }
+    .toggle-pass:hover { color: var(--blue-mid); }
+
+    .form-input.pass-input { padding-right: 38px; }
+
+    /* ── Extras ── */
+    .form-extras {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 24px;
+    }
+    .check-label {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.78rem;
+      color: var(--gray-mid);
+      cursor: pointer;
+    }
+    .check-label input[type="checkbox"] {
+      accent-color: var(--blue-mid);
+      width: 15px; height: 15px;
+    }
+    .forgot-link {
+      font-size: 0.78rem;
+      color: var(--blue-mid);
+      text-decoration: none;
+      font-weight: 500;
+    }
+    .forgot-link:hover { text-decoration: underline; }
+
+    /* ── Botón ── */
+    .btn-login {
+      width: 100%;
+      padding: 13px;
+      background: linear-gradient(135deg, var(--blue-mid), var(--blue));
+      color: var(--white);
+      font-family: var(--font-display);
+      font-size: 0.9rem;
+      font-weight: 700;
+      border: none;
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: opacity 0.2s, transform 0.1s, box-shadow 0.2s;
+      box-shadow: 0 4px 16px rgba(21,101,192,0.35);
+      letter-spacing: 0.01em;
+    }
+    .btn-login:hover {
+      opacity: 0.92;
+      box-shadow: 0 6px 20px rgba(21,101,192,0.45);
+    }
+    .btn-login:active { transform: scale(0.98); }
+    .btn-login.loading { opacity: 0.7; pointer-events: none; }
+    .btn-login i { font-size: 1rem; }
+
+    /* ── Spinner ── */
+    .spinner {
+      display: none;
+      width: 16px; height: 16px;
+      border: 2px solid rgba(255,255,255,0.3);
+      border-top-color: var(--white);
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .btn-login.loading .spinner { display: block; }
+    .btn-login.loading .btn-icon { display: none; }
+
+    /* ── Alerta de error ── */
+    .alert-error {
+      display: none;
+      background: var(--red-light);
+      border: 1px solid rgba(198,40,40,0.2);
+      border-left: 3px solid var(--red);
+      border-radius: var(--radius-md);
+      padding: 11px 14px;
+      margin-bottom: 20px;
+      font-size: 0.8rem;
+      color: var(--red);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .alert-error.hidden { display: none; }
+    .alert-error i { font-size: 1rem; flex-shrink: 0; }
+
+    /* ── Alerta de éxito ── */
+    .alert-success {
+      display: none;
+      background: var(--green-light);
+      border: 1px solid rgba(29,158,117,0.2);
+      border-left: 3px solid var(--green);
+      border-radius: var(--radius-md);
+      padding: 11px 14px;
+      margin-bottom: 20px;
+      font-size: 0.8rem;
+      color: var(--green);
+      align-items: center;
+      gap: 8px;
+    }
+    .alert-success.visible { display: flex; }
+    .alert-success i { font-size: 1rem; flex-shrink: 0; }
+
+    /* ── Footer ── */
+    .login-card-footer {
+      padding: 16px 32px;
+      border-top: 1px solid var(--gray-border);
+      text-align: center;
+    }
+    .login-card-footer p {
+      font-size: 0.72rem;
+      color: var(--gray-mid);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .login-card-footer i { font-size: 0.85rem; color: var(--green); }
+
+    /* ── Link volver ── */
+    .back-link {
+      display: block;
+      text-align: center;
+      margin-top: 20px;
+      font-size: 0.78rem;
+      color: rgba(255,255,255,0.45);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .back-link:hover { color: var(--yellow); }
+    .back-link i { margin-right: 4px; }
+
+    /* ── Divider credenciales demo ── */
+    .demo-hint {
+      margin-top: 20px;
+      padding: 12px 14px;
+      background: var(--yellow-light);
+      border: 1px solid rgba(245,166,35,0.3);
+      border-radius: var(--radius-md);
+      font-size: 0.75rem;
+      color: #7A4F00;
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+    }
+    .demo-hint i { font-size: 1rem; flex-shrink: 0; margin-top: 1px; color: var(--yellow); }
+    .demo-hint strong { display: block; margin-bottom: 3px; }
+
+    /* ── Animación entrada ── */
+    .login-wrapper {
+      animation: fadeUp 0.45s ease both;
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── Responsive ── */
+    @media (max-width: 480px) {
+      .login-card-body { padding: 24px 20px; }
+      .login-card-header { padding: 22px 20px 18px; }
+      .login-card-footer { padding: 14px 20px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Fondo decorativo -->
+  <div class="bg-pattern"></div>
+  <div class="bg-line"></div>
+
+  <div class="login-wrapper">
+
+    <!-- Brand -->
+    <div class="login-brand">
+      <div class="brand-icon">
+        <i class="fa-solid fa-map"></i>
+      </div>
+      <div class="brand-name">CAMINANTES<span>·</span>CO</div>
+      <div class="brand-sub">Panel de Administración</div>
+    </div>
+
+    <!-- Tarjeta -->
+    <div class="login-card">
+
+      <div class="login-card-header">
+        <div class="login-card-header-icon">
+          <i class="fa-solid fa-shield-halved"></i>
+        </div>
+        <div class="login-card-header-text">
+          <h1>Acceso restringido</h1>
+          <p>Solo personal autorizado</p>
+        </div>
+      </div>
+
+      <div class="login-card-body">
+
+        <!-- Error -->
+        <div class="alert-error hidden" id="alertError">
+          <i class="fa-solid fa-circle-exclamation"></i>
+          <span id="alertErrorMsg">Credenciales incorrectas. Verifica tu usuario y contraseña.</span>
+        </div>
+
+        <!-- Éxito -->
+        <div class="alert-success" id="alertSuccess">
+          <i class="fa-solid fa-circle-check"></i>
+          <span>Acceso concedido. Redirigiendo al panel…</span>
+        </div>
+
+        <!-- Formulario -->
+        <div class="form-group">
+          <label class="form-label" for="inputUser"><i class="fa-solid fa-user-shield"></i> Usuario administrador</label>
+          <div class="input-wrap">
+            <input
+              class="form-input"
+              type="text"
+              id="inputUser"
+              placeholder="admin"
+              autocomplete="username"
+              spellcheck="false"
+            >
+            <i class="fa-solid fa-user input-icon"></i>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="inputPass"><i class="fa-solid fa-key"></i> Contraseña</label>
+          <div class="input-wrap">
+            <input
+              class="form-input pass-input"
+              type="password"
+              id="inputPass"
+              placeholder="••••••••"
+              autocomplete="current-password"
+            >
+            <i class="fa-solid fa-lock input-icon"></i>
+            <button class="toggle-pass" type="button" id="togglePass" aria-label="Mostrar contraseña">
+              <i class="fa-solid fa-eye" id="togglePassIcon"></i>
+            </button>
+          </div>
+        </div>
+
+        <div class="form-extras">
+          <label class="check-label">
+            <input type="checkbox" id="remember">
+            <i class="fa-solid fa-laptop" style="font-size:0.75rem"></i> Mantener sesión
+          </label>
+          <a href="#" class="forgot-link"><i class="fa-solid fa-circle-question" style="font-size:0.75rem;vertical-align:middle"></i> ¿Olvidaste tu contraseña?</a>
+        </div>
+
+        <button class="btn-login" id="btnLogin" type="button">
+          <i class="fa-solid fa-right-to-bracket btn-icon"></i>
+          <div class="spinner"></div>
+          Ingresar al panel
+        </button>
+
+        <!-- Hint demo -->
+        <div class="demo-hint">
+          <i class="fa-solid fa-circle-info"></i>
+          <div>
+            <strong>Credenciales de prueba</strong>
+            Usuario: <code>admin</code> &nbsp;·&nbsp; Contraseña: <code>admin123</code>
+          </div>
+        </div>
+
+      </div><!-- /card-body -->
+
+      <div class="login-card-footer">
+        <p>
+          <i class="fa-solid fa-shield-halved"></i> Conexión segura &nbsp;·&nbsp;
+          <i class="fa-solid fa-lock"></i> SSL/TLS &nbsp;·&nbsp;
+          <i class="fa-solid fa-map"></i> CPC © 2025
+        </p>
+      </div>
+
+    </div><!-- /login-card -->
+
+    <a href="index.html" class="back-link">
+      <i class="fa-solid fa-arrow-left"></i> Volver al sitio principal &nbsp;<i class="fa-solid fa-globe" style="font-size:0.75rem"></i>
+    </a>
+
+  </div><!-- /login-wrapper -->
+
+<script>
+  // ── Credenciales válidas ──
+  const ADMIN_USER = 'admin';
+  const ADMIN_PASS = 'admin123';
+
+  const btnLogin     = document.getElementById('btnLogin');
+  const inputUser    = document.getElementById('inputUser');
+  const inputPass    = document.getElementById('inputPass');
+  const alertError   = document.getElementById('alertError');
+  const alertErrorMsg= document.getElementById('alertErrorMsg');
+  const alertSuccess = document.getElementById('alertSuccess');
+  const togglePass   = document.getElementById('togglePass');
+  const toggleIcon   = document.getElementById('togglePassIcon');
+
+  // ── Mostrar/ocultar contraseña ──
+  togglePass.addEventListener('click', () => {
+    const isPass = inputPass.type === 'password';
+    inputPass.type = isPass ? 'text' : 'password';
+    toggleIcon.className = isPass ? 'fa-solid fa-eye-slash' : 'fa-solid fa-eye';
+  });
+
+  // ── Limpiar error al escribir ──
+  [inputUser, inputPass].forEach(el => {
+    el.addEventListener('input', () => {
+      alertError.classList.add('hidden');
+      el.style.borderColor = '';
+    });
+  });
+
+  // ── Enter para ingresar ──
+  [inputUser, inputPass].forEach(el => {
+    el.addEventListener('keydown', e => {
+      if (e.key === 'Enter') handleLogin();
+    });
+  });
+
+  // ── Lógica de login ──
+  function handleLogin() {
+    const user = inputUser.value.trim();
+    const pass = inputPass.value;
+
+    // Validación básica
+    if (!user || !pass) {
+      showError('Completa todos los campos para continuar.');
+      if (!user) inputUser.focus();
+      else inputPass.focus();
+      return;
+    }
+
+    // Estado de carga
+    btnLogin.classList.add('loading');
+    alertError.classList.add('hidden');
+
+    // Simula verificación (300ms)
+    setTimeout(() => {
+      if (user === ADMIN_USER && pass === ADMIN_PASS) {
+        // Éxito
+        alertSuccess.classList.add('visible');
+        btnLogin.classList.remove('loading');
+
+        // Guardar sesión si marcó "mantener"
+        const remember = document.getElementById('remember').checked;
+        if (remember) {
+          sessionStorage.setItem('adminAuth', '1');
+        } else {
+          sessionStorage.setItem('adminAuth', '1');
+        }
+
+        // Redirigir al panel
+        setTimeout(() => {
+          window.location.href = 'admin.html';
+        }, 1200);
+
+      } else {
+        btnLogin.classList.remove('loading');
+        showError('Credenciales incorrectas. Verifica tu usuario y contraseña.');
+        inputPass.value = '';
+        inputPass.focus();
+        // Sacude el card
+        shake();
+      }
+    }, 700);
+  }
+
+  function showError(msg) {
+    alertErrorMsg.textContent = msg;
+    alertError.classList.remove('hidden');
+    // Marcar campos
+    inputUser.style.borderColor = 'var(--red)';
+    inputPass.style.borderColor = 'var(--red)';
+  }
+
+  function shake() {
+    const card = document.querySelector('.login-card');
+    card.style.animation = 'shake 0.4s ease';
+    card.addEventListener('animationend', () => {
+      card.style.animation = '';
+    }, { once: true });
+  }
+
+  btnLogin.addEventListener('click', handleLogin);
+
+  // Foco automático
+  inputUser.focus();
+</script>
+
+<style>
+  @keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    20%       { transform: translateX(-8px); }
+    40%       { transform: translateX(8px); }
+    60%       { transform: translateX(-6px); }
+    80%       { transform: translateX(6px); }
+  }
+</style>
+
+</body>
+</html>

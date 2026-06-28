@@ -1,0 +1,1349 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Crear cuenta · Caminantes por Colombia</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --blue:        #0C3B6E;
+      --blue-mid:    #1565C0;
+      --blue-light:  #E3F0FF;
+      --blue-dark:   #0A1929;
+      --yellow:      #F5A623;
+      --yellow-light:#FFF8E7;
+      --red:         #C62828;
+      --red-light:   #FFEBEE;
+      --green:       #1D9E75;
+      --green-light: #E7F7EC;
+      --black:       #1A1A1A;
+      --white:       #FFFFFF;
+      --gray-bg:     #F4F6F9;
+      --gray-mid:    #6B7280;
+      --gray-border: #E5E7EB;
+      --font-display:'Syne', sans-serif;
+      --font-body:   'DM Sans', sans-serif;
+      --radius-md:   10px;
+      --radius-lg:   16px;
+      --shadow-lg:   0 12px 40px rgba(12,59,110,0.18);
+    }
+
+    body {
+      font-family: var(--font-body);
+      background: var(--blue-dark);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow-x: hidden;
+      padding: 20px 0;
+    }
+
+    /* ── Fondo decorativo ── */
+    .bg-pattern {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .bg-pattern::before {
+      content: '';
+      position: absolute;
+      top: -120px; right: -120px;
+      width: 500px; height: 500px;
+      background: radial-gradient(circle, rgba(21,101,192,0.35) 0%, transparent 70%);
+      border-radius: 50%;
+    }
+    .bg-pattern::after {
+      content: '';
+      position: absolute;
+      bottom: -100px; left: -80px;
+      width: 400px; height: 400px;
+      background: radial-gradient(circle, rgba(29,158,117,0.12) 0%, transparent 70%);
+      border-radius: 50%;
+    }
+    .bg-blob-mid {
+      position: fixed;
+      top: 50%; right: -150px;
+      transform: translateY(-50%);
+      width: 350px; height: 350px;
+      background: radial-gradient(circle, rgba(245,166,35,0.08) 0%, transparent 70%);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .bg-line {
+      position: fixed;
+      top: 0; left: 50%;
+      width: 1px; height: 100%;
+      background: rgba(255,255,255,0.03);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ── Wrapper ── */
+    .reg-wrapper {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 520px;
+      padding: 24px 16px 40px;
+      animation: fadeUp 0.45s ease both;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── Brand ── */
+    .reg-brand {
+      text-align: center;
+      margin-bottom: 28px;
+    }
+    .brand-icon {
+      width: 56px; height: 56px;
+      background: linear-gradient(135deg, var(--green), #158a62);
+      border-radius: 14px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 14px;
+      box-shadow: 0 8px 24px rgba(29,158,117,0.4);
+    }
+    .brand-icon i { font-size: 1.5rem; color: var(--white); }
+    .brand-name {
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--white);
+      letter-spacing: -0.02em;
+    }
+    .brand-name span { color: var(--yellow); }
+    .brand-sub {
+      font-size: 0.72rem;
+      color: rgba(255,255,255,0.4);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-top: 3px;
+    }
+
+    /* ── Pasos ── */
+    .steps-bar {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0;
+      margin-bottom: 28px;
+    }
+    .step {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+    .step-circle {
+      width: 32px; height: 32px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.1);
+      border: 2px solid rgba(255,255,255,0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-display);
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: rgba(255,255,255,0.4);
+      transition: all 0.3s;
+    }
+    .step.active .step-circle {
+      background: var(--green);
+      border-color: var(--green);
+      color: var(--white);
+      box-shadow: 0 0 0 4px rgba(29,158,117,0.25);
+    }
+    .step.done .step-circle {
+      background: rgba(29,158,117,0.3);
+      border-color: var(--green);
+      color: var(--green);
+    }
+    .step-label {
+      font-size: 0.62rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.3);
+      transition: color 0.3s;
+    }
+    .step.active .step-label { color: rgba(255,255,255,0.85); }
+    .step.done  .step-label  { color: var(--green); }
+    .step-line {
+      width: 60px; height: 2px;
+      background: rgba(255,255,255,0.1);
+      margin: 0 6px;
+      margin-bottom: 22px;
+      border-radius: 2px;
+      transition: background 0.3s;
+    }
+    .step-line.done { background: var(--green); }
+
+    /* ── Tarjeta ── */
+    .reg-card {
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-lg);
+      overflow: hidden;
+    }
+
+    .reg-card-header {
+      background: linear-gradient(135deg, var(--blue-dark) 0%, #0d3a2e 100%);
+      padding: 24px 32px 20px;
+      border-bottom: 3px solid var(--green);
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .reg-card-header-icon {
+      width: 42px; height: 42px;
+      background: rgba(255,255,255,0.1);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .reg-card-header-icon i { font-size: 1.2rem; color: var(--green); }
+    .reg-card-header-text h1 {
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--white);
+    }
+    .reg-card-header-text p {
+      font-size: 0.72rem;
+      color: rgba(255,255,255,0.5);
+      margin-top: 2px;
+    }
+
+    /* ── Paneles de paso ── */
+    .reg-card-body { padding: 32px; }
+
+    .step-panel { display: none; }
+    .step-panel.active { display: block; }
+
+    /* ── Formulario ── */
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    .form-group { margin-bottom: 18px; }
+    .form-label {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--blue-dark);
+      margin-bottom: 7px;
+      letter-spacing: 0.01em;
+    }
+    .form-label i { font-size: 0.8rem; color: var(--blue-mid); opacity: 0.85; }
+    .form-label .req { color: var(--red); margin-left: 1px; font-size: 0.85rem; }
+
+    .input-wrap { position: relative; }
+    .input-icon {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--gray-mid);
+      font-size: 0.9rem;
+      pointer-events: none;
+      transition: color 0.2s;
+    }
+    .form-input {
+      width: 100%;
+      padding: 11px 12px 11px 38px;
+      border: 1.5px solid var(--gray-border);
+      border-radius: var(--radius-md);
+      font-family: var(--font-body);
+      font-size: 0.85rem;
+      color: var(--black);
+      background: var(--gray-bg);
+      outline: none;
+      transition: border-color 0.2s, background 0.2s, box-shadow 0.2s;
+    }
+    .form-input:focus {
+      border-color: var(--green);
+      background: var(--white);
+      box-shadow: 0 0 0 3px rgba(29,158,117,0.1);
+    }
+    .form-input.error {
+      border-color: var(--red);
+      background: var(--red-light);
+    }
+    .form-input.ok {
+      border-color: var(--green);
+    }
+    .input-wrap:focus-within .input-icon { color: var(--green); }
+
+    /* Textarea */
+    .form-input.textarea-input {
+      padding-top: 10px;
+      padding-bottom: 10px;
+      resize: vertical;
+      min-height: 80px;
+    }
+
+    /* Select */
+    .form-input.select-input {
+      appearance: none;
+      cursor: pointer;
+    }
+    .select-wrap { position: relative; }
+    .select-arrow {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--gray-mid);
+      font-size: 0.75rem;
+      pointer-events: none;
+    }
+
+    /* Toggle contraseña */
+    .toggle-pass {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: var(--gray-mid);
+      font-size: 0.9rem;
+      padding: 2px;
+      transition: color 0.2s;
+    }
+    .toggle-pass:hover { color: var(--green); }
+    .form-input.pass-input { padding-right: 38px; }
+
+    /* Fuerza de contraseña */
+    .pass-strength {
+      margin-top: 7px;
+    }
+    .pass-strength-bar {
+      display: flex;
+      gap: 4px;
+      margin-bottom: 4px;
+    }
+    .strength-seg {
+      flex: 1;
+      height: 3px;
+      border-radius: 2px;
+      background: var(--gray-border);
+      transition: background 0.3s;
+    }
+    .strength-seg.weak   { background: var(--red); }
+    .strength-seg.fair   { background: var(--yellow); }
+    .strength-seg.good   { background: #3B82F6; }
+    .strength-seg.strong { background: var(--green); }
+    .pass-strength-label {
+      font-size: 0.7rem;
+      color: var(--gray-mid);
+      font-weight: 500;
+    }
+
+    /* Campo validación ok */
+    .field-msg {
+      font-size: 0.7rem;
+      margin-top: 5px;
+      display: none;
+      align-items: center;
+      gap: 4px;
+    }
+    .field-msg.show { display: flex; }
+    .field-msg.err  { color: var(--red); }
+    .field-msg.ok   { color: var(--green); }
+
+    /* Checkboxes términos */
+    .check-wrap {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 0.8rem;
+      color: var(--gray-mid);
+      cursor: pointer;
+      line-height: 1.5;
+    }
+    .check-wrap input[type="checkbox"] {
+      accent-color: var(--green);
+      width: 16px; height: 16px;
+      flex-shrink: 0;
+      margin-top: 2px;
+      cursor: pointer;
+    }
+    .check-wrap a { color: var(--blue-mid); font-weight: 500; text-decoration: none; }
+    .check-wrap a:hover { text-decoration: underline; }
+
+    /* Alerta error */
+    .alert-box {
+      display: none;
+      border-radius: var(--radius-md);
+      padding: 11px 14px;
+      margin-bottom: 20px;
+      font-size: 0.8rem;
+      align-items: center;
+      gap: 8px;
+    }
+    .alert-box.show { display: flex; }
+    .alert-box.err {
+      background: var(--red-light);
+      border: 1px solid rgba(198,40,40,0.2);
+      border-left: 3px solid var(--red);
+      color: var(--red);
+    }
+    .alert-box.success {
+      background: var(--green-light);
+      border: 1px solid rgba(29,158,117,0.2);
+      border-left: 3px solid var(--green);
+      color: var(--green);
+    }
+    .alert-box i { font-size: 1rem; flex-shrink: 0; }
+
+    /* Botones */
+    .btn-group {
+      display: flex;
+      gap: 10px;
+      margin-top: 24px;
+    }
+    .btn {
+      padding: 12px 20px;
+      border-radius: var(--radius-md);
+      font-family: var(--font-display);
+      font-size: 0.88rem;
+      font-weight: 700;
+      border: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: opacity 0.2s, transform 0.1s, box-shadow 0.2s;
+      letter-spacing: 0.01em;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary {
+      flex: 1;
+      justify-content: center;
+      background: linear-gradient(135deg, var(--green), #158a62);
+      color: var(--white);
+      box-shadow: 0 4px 16px rgba(29,158,117,0.35);
+    }
+    .btn-primary:hover { opacity: 0.9; box-shadow: 0 6px 20px rgba(29,158,117,0.45); }
+    .btn-primary:disabled { opacity: 0.5; pointer-events: none; }
+    .btn-outline {
+      background: none;
+      color: var(--gray-mid);
+      border: 1.5px solid var(--gray-border);
+    }
+    .btn-outline:hover { border-color: var(--gray-mid); color: var(--black); }
+
+    .btn-primary.loading { opacity: 0.7; pointer-events: none; }
+    .btn-spinner {
+      display: none;
+      width: 15px; height: 15px;
+      border: 2px solid rgba(255,255,255,0.3);
+      border-top-color: var(--white);
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .btn-primary.loading .btn-spinner { display: block; }
+    .btn-primary.loading .btn-icon    { display: none; }
+
+    /* Avatar selector */
+    .avatar-grid {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 4px;
+    }
+    .avatar-opt {
+      width: 46px; height: 46px;
+      border-radius: 50%;
+      border: 2px solid var(--gray-border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      cursor: pointer;
+      transition: all 0.2s;
+      position: relative;
+    }
+    .avatar-opt:hover { transform: scale(1.1); border-color: var(--green); }
+    .avatar-opt.selected {
+      border-color: var(--green);
+      box-shadow: 0 0 0 3px rgba(29,158,117,0.2);
+    }
+    .avatar-opt.selected::after {
+      content: '✓';
+      position: absolute;
+      bottom: -2px; right: -2px;
+      width: 16px; height: 16px;
+      background: var(--green);
+      color: white;
+      font-size: 0.6rem;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 16px;
+      text-align: center;
+    }
+
+    /* Intereses */
+    .interest-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 4px;
+    }
+    .interest-chip {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 12px;
+      border: 1.5px solid var(--gray-border);
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      font-size: 0.8rem;
+      color: var(--gray-mid);
+      transition: all 0.2s;
+      background: var(--gray-bg);
+      user-select: none;
+    }
+    .interest-chip i { font-size: 0.9rem; color: var(--gray-mid); transition: color 0.2s; }
+    .interest-chip:hover { border-color: var(--green); color: var(--black); }
+    .interest-chip.selected {
+      border-color: var(--green);
+      background: var(--green-light);
+      color: var(--black);
+      font-weight: 600;
+    }
+    .interest-chip.selected i { color: var(--green); }
+
+    /* Sección Éxito */
+    .success-screen {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 40px 32px 32px;
+    }
+    .success-screen.show { display: flex; }
+    .success-icon-wrap {
+      width: 80px; height: 80px;
+      background: var(--green-light);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 20px;
+      animation: popIn 0.5s cubic-bezier(0.34,1.56,0.64,1) both;
+    }
+    @keyframes popIn {
+      from { transform: scale(0); opacity: 0; }
+      to   { transform: scale(1); opacity: 1; }
+    }
+    .success-icon-wrap i { font-size: 2.2rem; color: var(--green); }
+    .success-title {
+      font-family: var(--font-display);
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: var(--blue-dark);
+      margin-bottom: 10px;
+    }
+    .success-title span { color: var(--green); }
+    .success-msg {
+      font-size: 0.85rem;
+      color: var(--gray-mid);
+      line-height: 1.6;
+      max-width: 340px;
+      margin-bottom: 28px;
+    }
+    .success-chips {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-bottom: 28px;
+    }
+    .success-chip {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 14px;
+      background: var(--green-light);
+      border: 1px solid rgba(29,158,117,0.25);
+      border-radius: 20px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--green);
+    }
+    .success-actions {
+      display: flex;
+      gap: 10px;
+      width: 100%;
+    }
+    .btn-success-go {
+      flex: 1;
+      padding: 13px;
+      background: linear-gradient(135deg, var(--green), #158a62);
+      color: var(--white);
+      font-family: var(--font-display);
+      font-size: 0.9rem;
+      font-weight: 700;
+      border: none;
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 4px 16px rgba(29,158,117,0.35);
+      transition: opacity 0.2s;
+    }
+    .btn-success-go:hover { opacity: 0.9; }
+
+    /* Footer */
+    .reg-card-footer {
+      padding: 14px 32px;
+      border-top: 1px solid var(--gray-border);
+      text-align: center;
+    }
+    .reg-card-footer p {
+      font-size: 0.72rem;
+      color: var(--gray-mid);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .reg-card-footer i { font-size: 0.85rem; color: var(--green); }
+
+    /* Link ya tengo cuenta */
+    .login-link {
+      display: block;
+      text-align: center;
+      margin-top: 20px;
+      font-size: 0.78rem;
+      color: rgba(255,255,255,0.45);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .login-link:hover { color: var(--yellow); }
+    .login-link i { margin-right: 4px; }
+
+    /* Divider */
+    .divider {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 20px 0;
+    }
+    .divider::before, .divider::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--gray-border);
+    }
+    .divider span {
+      font-size: 0.72rem;
+      color: var(--gray-mid);
+      white-space: nowrap;
+    }
+
+    /* Social signup */
+    .social-btns {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 4px;
+    }
+    .btn-social {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px;
+      border: 1.5px solid var(--gray-border);
+      border-radius: var(--radius-md);
+      background: var(--white);
+      font-family: var(--font-body);
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--black);
+      cursor: pointer;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .btn-social:hover { border-color: var(--gray-mid); box-shadow: var(--shadow-sm); }
+    .btn-social i { font-size: 1rem; }
+    .btn-social.google i { color: #DB4437; }
+    .btn-social.facebook i { color: #1877F2; }
+
+    /* Responsive */
+    @media (max-width: 480px) {
+      .reg-card-body   { padding: 24px 20px; }
+      .reg-card-header { padding: 20px 20px 16px; }
+      .form-row        { grid-template-columns: 1fr; }
+      .interest-grid   { grid-template-columns: 1fr; }
+      .social-btns     { grid-template-columns: 1fr; }
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20%       { transform: translateX(-8px); }
+      40%       { transform: translateX(8px); }
+      60%       { transform: translateX(-6px); }
+      80%       { transform: translateX(6px); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Fondo -->
+  <div class="bg-pattern"></div>
+  <div class="bg-blob-mid"></div>
+  <div class="bg-line"></div>
+
+  <div class="reg-wrapper">
+
+    <!-- Brand -->
+    <div class="reg-brand">
+      <div class="brand-icon">
+        <i class="fa-solid fa-person-hiking"></i>
+      </div>
+      <div class="brand-name">CAMINANTES<span>·</span>CO</div>
+      <div class="brand-sub">Crea tu cuenta gratuita</div>
+    </div>
+
+    <!-- Barra de pasos -->
+    <div class="steps-bar" id="stepsBar">
+      <div class="step active" id="s1">
+        <div class="step-circle"><i class="fa-solid fa-user" style="font-size:0.7rem"></i></div>
+        <div class="step-label">Cuenta</div>
+      </div>
+      <div class="step-line" id="line1"></div>
+      <div class="step" id="s2">
+        <div class="step-circle"><i class="fa-solid fa-id-card" style="font-size:0.7rem"></i></div>
+        <div class="step-label">Perfil</div>
+      </div>
+      <div class="step-line" id="line2"></div>
+      <div class="step" id="s3">
+        <div class="step-circle"><i class="fa-solid fa-mountain" style="font-size:0.7rem"></i></div>
+        <div class="step-label">Intereses</div>
+      </div>
+    </div>
+
+    <!-- Tarjeta -->
+    <div class="reg-card" id="regCard">
+
+      <!-- Header dinámico -->
+      <div class="reg-card-header" id="cardHeader">
+        <div class="reg-card-header-icon">
+          <i class="fa-solid fa-user-plus" id="headerIcon"></i>
+        </div>
+        <div class="reg-card-header-text">
+          <h1 id="headerTitle">Crea tu cuenta</h1>
+          <p id="headerSub">Paso 1 de 3 · Información de acceso</p>
+        </div>
+      </div>
+
+      <!-- ── PASO 1: Cuenta ── -->
+      <div class="reg-card-body">
+
+        <div class="alert-box err" id="alertErr">
+          <i class="fa-solid fa-circle-exclamation"></i>
+          <span id="alertErrMsg">Por favor completa todos los campos requeridos.</span>
+        </div>
+
+        <!-- STEP 1 -->
+        <div class="step-panel active" id="panel1">
+
+          <!-- Registro social -->
+          <div class="social-btns">
+            <button class="btn-social google" type="button" onclick="socialSignup('Google')">
+              <i class="fa-brands fa-google"></i> Continuar con Google
+            </button>
+            <button class="btn-social facebook" type="button" onclick="socialSignup('Facebook')">
+              <i class="fa-brands fa-facebook"></i> Continuar con Facebook
+            </button>
+          </div>
+
+          <div class="divider"><span><i class="fa-solid fa-lock" style="font-size:0.65rem"></i> &nbsp;o regístrate con correo</span></div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="r_nombre">
+                <i class="fa-solid fa-user"></i> Nombre <span class="req">*</span>
+              </label>
+              <div class="input-wrap">
+                <input class="form-input" type="text" id="r_nombre" placeholder="Carlos" autocomplete="given-name">
+                <i class="fa-solid fa-user input-icon"></i>
+              </div>
+              <div class="field-msg err" id="msg_nombre"><i class="fa-solid fa-circle-xmark"></i> Campo requerido</div>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="r_apellido">
+                <i class="fa-solid fa-user"></i> Apellido <span class="req">*</span>
+              </label>
+              <div class="input-wrap">
+                <input class="form-input" type="text" id="r_apellido" placeholder="Martínez" autocomplete="family-name">
+                <i class="fa-solid fa-user input-icon"></i>
+              </div>
+              <div class="field-msg err" id="msg_apellido"><i class="fa-solid fa-circle-xmark"></i> Campo requerido</div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="r_email">
+              <i class="fa-solid fa-envelope"></i> Correo electrónico <span class="req">*</span>
+            </label>
+            <div class="input-wrap">
+              <input class="form-input" type="email" id="r_email" placeholder="correo@ejemplo.com" autocomplete="email">
+              <i class="fa-solid fa-envelope input-icon"></i>
+            </div>
+            <div class="field-msg err" id="msg_email"><i class="fa-solid fa-circle-xmark"></i> Ingresa un correo válido</div>
+            <div class="field-msg ok" id="msg_email_ok"><i class="fa-solid fa-circle-check"></i> Correo válido</div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="r_pass">
+              <i class="fa-solid fa-lock"></i> Contraseña <span class="req">*</span>
+            </label>
+            <div class="input-wrap">
+              <input class="form-input pass-input" type="password" id="r_pass" placeholder="Mínimo 8 caracteres" autocomplete="new-password">
+              <i class="fa-solid fa-lock input-icon"></i>
+              <button class="toggle-pass" type="button" id="togglePass1" aria-label="Ver contraseña">
+                <i class="fa-solid fa-eye" id="toggleIcon1"></i>
+              </button>
+            </div>
+            <div class="pass-strength">
+              <div class="pass-strength-bar">
+                <div class="strength-seg" id="seg1"></div>
+                <div class="strength-seg" id="seg2"></div>
+                <div class="strength-seg" id="seg3"></div>
+                <div class="strength-seg" id="seg4"></div>
+              </div>
+              <div class="pass-strength-label" id="strengthLabel">Ingresa una contraseña</div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="r_pass2">
+              <i class="fa-solid fa-shield-halved"></i> Confirmar contraseña <span class="req">*</span>
+            </label>
+            <div class="input-wrap">
+              <input class="form-input pass-input" type="password" id="r_pass2" placeholder="Repite tu contraseña" autocomplete="new-password">
+              <i class="fa-solid fa-shield-halved input-icon"></i>
+              <button class="toggle-pass" type="button" id="togglePass2" aria-label="Ver contraseña">
+                <i class="fa-solid fa-eye" id="toggleIcon2"></i>
+              </button>
+            </div>
+            <div class="field-msg err" id="msg_pass"><i class="fa-solid fa-circle-xmark"></i> Las contraseñas no coinciden</div>
+            <div class="field-msg ok" id="msg_pass_ok"><i class="fa-solid fa-circle-check"></i> Contraseñas coinciden</div>
+          </div>
+
+          <div class="form-group" style="margin-bottom:8px">
+            <label class="check-wrap">
+              <input type="checkbox" id="r_terms">
+              Acepto los <a href="#">Términos y Condiciones</a> y la <a href="#">Política de Privacidad</a> de Caminantes Colombia
+            </label>
+          </div>
+          <div class="form-group" style="margin-bottom:0">
+            <label class="check-wrap">
+              <input type="checkbox" id="r_news">
+              Quiero recibir novedades, ofertas de tours y tips de viaje por correo
+            </label>
+          </div>
+
+          <div class="btn-group">
+            <button class="btn btn-primary" id="btnStep1" type="button" onclick="goStep(2)">
+              <i class="fa-solid fa-arrow-right btn-icon"></i>
+              <div class="btn-spinner"></div>
+              Continuar
+            </button>
+          </div>
+
+        </div><!-- /panel1 -->
+
+        <!-- STEP 2: Perfil -->
+        <div class="step-panel" id="panel2">
+
+          <div class="form-group">
+            <label class="form-label">
+              <i class="fa-solid fa-phone"></i> Teléfono / WhatsApp
+            </label>
+            <div class="input-wrap">
+              <input class="form-input" type="tel" id="r_tel" placeholder="+57 300 000 0000" autocomplete="tel">
+              <i class="fa-solid fa-phone input-icon"></i>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="r_ciudad">
+                <i class="fa-solid fa-location-dot"></i> Ciudad
+              </label>
+              <div class="input-wrap">
+                <input class="form-input" type="text" id="r_ciudad" placeholder="Bogotá" autocomplete="address-level2">
+                <i class="fa-solid fa-location-dot input-icon"></i>
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="r_pais">
+                <i class="fa-solid fa-globe"></i> País
+              </label>
+              <div class="input-wrap select-wrap">
+                <select class="form-input select-input" id="r_pais">
+                  <option value="">Selecciona...</option>
+                  <option value="CO" selected>🇨🇴 Colombia</option>
+                  <option value="MX">🇲🇽 México</option>
+                  <option value="AR">🇦🇷 Argentina</option>
+                  <option value="CL">🇨🇱 Chile</option>
+                  <option value="PE">🇵🇪 Perú</option>
+                  <option value="EC">🇪🇨 Ecuador</option>
+                  <option value="VE">🇻🇪 Venezuela</option>
+                  <option value="US">🇺🇸 Estados Unidos</option>
+                  <option value="ES">🇪🇸 España</option>
+                  <option value="otro">🌎 Otro</option>
+                </select>
+                <i class="fa-solid fa-chevron-down select-arrow"></i>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="r_bio">
+              <i class="fa-solid fa-quote-left"></i> Cuéntanos sobre ti <span style="color:var(--gray-mid);font-weight:400">(opcional)</span>
+            </label>
+            <div class="input-wrap">
+              <textarea class="form-input textarea-input" id="r_bio" placeholder="¿Qué tipo de aventuras te apasionan? ¿Cuánto llevas ciclando?" style="padding-left:12px"></textarea>
+            </div>
+          </div>
+
+          <div class="form-group" style="margin-bottom:0">
+            <label class="form-label">
+              <i class="fa-solid fa-face-smile"></i> Elige tu avatar
+            </label>
+            <div class="avatar-grid" id="avatarGrid">
+              <div class="avatar-opt selected" data-av="🚴" style="font-size:1.3rem">🚴</div>
+              <div class="avatar-opt" data-av="🏔️" style="font-size:1.3rem">🏔️</div>
+              <div class="avatar-opt" data-av="🌿" style="font-size:1.3rem">🌿</div>
+              <div class="avatar-opt" data-av="🗺️" style="font-size:1.3rem">🗺️</div>
+              <div class="avatar-opt" data-av="⛺" style="font-size:1.3rem">⛺</div>
+              <div class="avatar-opt" data-av="🌊" style="font-size:1.3rem">🌊</div>
+              <div class="avatar-opt" data-av="☀️" style="font-size:1.3rem">☀️</div>
+              <div class="avatar-opt" style="background:var(--blue-light);border-color:var(--blue-mid)">
+                <i class="fa-solid fa-camera" style="font-size:0.9rem;color:var(--blue-mid)"></i>
+              </div>
+            </div>
+          </div>
+
+          <div class="btn-group">
+            <button class="btn btn-outline" type="button" onclick="goStep(1)">
+              <i class="fa-solid fa-arrow-left"></i> Volver
+            </button>
+            <button class="btn btn-primary" type="button" onclick="goStep(3)">
+              <i class="fa-solid fa-arrow-right btn-icon"></i>
+              <div class="btn-spinner"></div>
+              Continuar
+            </button>
+          </div>
+
+        </div><!-- /panel2 -->
+
+        <!-- STEP 3: Intereses -->
+        <div class="step-panel" id="panel3">
+
+          <p style="font-size:0.82rem;color:var(--gray-mid);margin-bottom:18px;line-height:1.5">
+            <i class="fa-solid fa-circle-info" style="color:var(--blue-mid)"></i>
+            Selecciona tus intereses para que podamos recomendarte los tours perfectos para ti.
+          </p>
+
+          <div class="form-group">
+            <label class="form-label">
+              <i class="fa-solid fa-compass"></i> ¿Qué tipo de aventuras te gustan?
+            </label>
+            <div class="interest-grid" id="interestGrid">
+              <div class="interest-chip selected" data-val="ciclismo">
+                <i class="fa-solid fa-bicycle"></i> Ciclismo de ruta
+              </div>
+              <div class="interest-chip" data-val="mtb">
+                <i class="fa-solid fa-person-biking"></i> MTB / Enduro
+              </div>
+              <div class="interest-chip" data-val="senderismo">
+                <i class="fa-solid fa-person-hiking"></i> Senderismo
+              </div>
+              <div class="interest-chip" data-val="ecoturismo">
+                <i class="fa-solid fa-tree"></i> Ecoturismo
+              </div>
+              <div class="interest-chip" data-val="cultural">
+                <i class="fa-solid fa-landmark"></i> Turismo cultural
+              </div>
+              <div class="interest-chip" data-val="costa">
+                <i class="fa-solid fa-water"></i> Playas y costa
+              </div>
+              <div class="interest-chip" data-val="cafe">
+                <i class="fa-solid fa-mug-hot"></i> Eje cafetero
+              </div>
+              <div class="interest-chip" data-val="aventura">
+                <i class="fa-solid fa-khanda"></i> Aventura extrema
+              </div>
+            </div>
+          </div>
+
+          <div class="form-group" style="margin-bottom:0">
+            <label class="form-label" for="r_nivel">
+              <i class="fa-solid fa-gauge"></i> ¿Cuál es tu nivel de experiencia?
+            </label>
+            <div class="input-wrap select-wrap">
+              <select class="form-input select-input" id="r_nivel">
+                <option value="">Selecciona tu nivel...</option>
+                <option value="principiante">🟢 Principiante — Pocas salidas, ritmo tranquilo</option>
+                <option value="intermedio">🟡 Intermedio — Salidas regulares, buen estado físico</option>
+                <option value="avanzado">🟠 Avanzado — Entreno frecuente, recorridos exigentes</option>
+                <option value="experto">🔴 Experto — Competencias y rutas de alta exigencia</option>
+              </select>
+              <i class="fa-solid fa-chevron-down select-arrow"></i>
+            </div>
+          </div>
+
+          <div class="btn-group">
+            <button class="btn btn-outline" type="button" onclick="goStep(2)">
+              <i class="fa-solid fa-arrow-left"></i> Volver
+            </button>
+            <button class="btn btn-primary" id="btnFinal" type="button" onclick="finalSubmit()">
+              <i class="fa-solid fa-rocket btn-icon"></i>
+              <div class="btn-spinner"></div>
+              Crear mi cuenta
+            </button>
+          </div>
+
+        </div><!-- /panel3 -->
+
+      </div><!-- /card-body -->
+
+      <!-- Pantalla de éxito (fuera del card-body) -->
+      <div class="success-screen" id="successScreen">
+        <div class="success-icon-wrap">
+          <i class="fa-solid fa-circle-check"></i>
+        </div>
+        <div class="success-title">¡Bienvenido, <span id="successName">Carlos</span>!</div>
+        <p class="success-msg">
+          Tu cuenta ha sido creada exitosamente. Ya puedes explorar todos los tours disponibles, reservar tus aventuras y conectar con la comunidad de Caminantes Colombia.
+        </p>
+        <div class="success-chips">
+          <div class="success-chip"><i class="fa-solid fa-check"></i> Cuenta verificada</div>
+          <div class="success-chip"><i class="fa-solid fa-envelope"></i> Correo enviado</div>
+          <div class="success-chip"><i class="fa-solid fa-shield-halved"></i> Datos seguros</div>
+        </div>
+        <div class="success-actions">
+          <button class="btn-success-go" onclick="window.location.href='index.html'">
+            <i class="fa-solid fa-compass"></i> Explorar tours
+          </button>
+        </div>
+      </div>
+
+      <div class="reg-card-footer" id="cardFooter">
+        <p>
+          <i class="fa-solid fa-shield-halved"></i> Conexión segura &nbsp;·&nbsp;
+          <i class="fa-solid fa-lock"></i> Datos encriptados &nbsp;·&nbsp;
+          <i class="fa-solid fa-map"></i> CPC © 2025
+        </p>
+      </div>
+
+    </div><!-- /reg-card -->
+
+    <a href="login.html" class="login-link">
+      <i class="fa-solid fa-right-to-bracket"></i> ¿Ya tienes cuenta? Inicia sesión
+    </a>
+
+  </div><!-- /reg-wrapper -->
+
+<script>
+  // ── Estado global ──
+  let currentStep = 1;
+  let selectedAvatar = '🚴';
+
+  // ── Headers por paso ──
+  const stepHeaders = {
+    1: { icon: 'fa-solid fa-user-plus',    title: 'Crea tu cuenta',   sub: 'Paso 1 de 3 · Información de acceso' },
+    2: { icon: 'fa-solid fa-id-card',       title: 'Tu perfil',        sub: 'Paso 2 de 3 · Datos personales y avatar' },
+    3: { icon: 'fa-solid fa-mountain',      title: 'Tus intereses',    sub: 'Paso 3 de 3 · Personaliza tu experiencia' },
+  };
+
+  // ── Navegación entre pasos ──
+  function goStep(n) {
+    if (n > currentStep && !validateStep(currentStep)) return;
+
+    // Ocultar panel actual, mostrar nuevo
+    document.getElementById('panel' + currentStep).classList.remove('active');
+    document.getElementById('panel' + n).classList.add('active');
+
+    // Actualizar barra de pasos
+    updateStepsBar(n);
+
+    // Actualizar header
+    const h = stepHeaders[n];
+    document.getElementById('headerIcon').className = h.icon;
+    document.getElementById('headerTitle').textContent = h.title;
+    document.getElementById('headerSub').textContent   = h.sub;
+
+    // Limpiar error
+    hideAlert();
+    currentStep = n;
+
+    // Scroll suave al top
+    document.getElementById('regCard').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  function updateStepsBar(active) {
+    for (let i = 1; i <= 3; i++) {
+      const s = document.getElementById('s' + i);
+      s.classList.remove('active', 'done');
+      if (i < active)       s.classList.add('done');
+      else if (i === active) s.classList.add('active');
+    }
+    for (let i = 1; i <= 2; i++) {
+      const l = document.getElementById('line' + i);
+      l.classList.toggle('done', i < active);
+    }
+  }
+
+  // ── Validación paso 1 ──
+  function validateStep(step) {
+    if (step === 1) {
+      const nombre   = document.getElementById('r_nombre').value.trim();
+      const apellido = document.getElementById('r_apellido').value.trim();
+      const email    = document.getElementById('r_email').value.trim();
+      const pass     = document.getElementById('r_pass').value;
+      const pass2    = document.getElementById('r_pass2').value;
+      const terms    = document.getElementById('r_terms').checked;
+
+      let ok = true;
+
+      if (!nombre)   { setFieldErr('r_nombre', 'msg_nombre', true);    ok = false; }
+      else             setFieldErr('r_nombre', 'msg_nombre', false);
+
+      if (!apellido) { setFieldErr('r_apellido', 'msg_apellido', true); ok = false; }
+      else             setFieldErr('r_apellido', 'msg_apellido', false);
+
+      if (!validEmail(email)) { showEmailErr(true);  ok = false; }
+      else                      showEmailErr(false);
+
+      if (pass.length < 8) {
+        ok = false;
+        showAlert('La contraseña debe tener al menos 8 caracteres.');
+        return false;
+      }
+
+      if (pass !== pass2) {
+        document.getElementById('msg_pass').classList.add('show');
+        document.getElementById('msg_pass_ok').classList.remove('show');
+        ok = false;
+      } else {
+        document.getElementById('msg_pass').classList.remove('show');
+        document.getElementById('msg_pass_ok').classList.add('show');
+      }
+
+      if (!terms) {
+        showAlert('Debes aceptar los Términos y Condiciones para continuar.');
+        return false;
+      }
+
+      if (!ok) {
+        showAlert('Por favor completa todos los campos requeridos.');
+        shakeCard();
+        return false;
+      }
+      return true;
+    }
+    return true;
+  }
+
+  function setFieldErr(inputId, msgId, hasErr) {
+    const input = document.getElementById(inputId);
+    const msg   = document.getElementById(msgId);
+    if (hasErr) {
+      input.classList.add('error');
+      msg.classList.add('show');
+    } else {
+      input.classList.remove('error');
+      msg.classList.remove('show');
+    }
+  }
+
+  function showEmailErr(show) {
+    document.getElementById('msg_email').classList.toggle('show', show);
+    document.getElementById('msg_email_ok').classList.toggle('show', !show && document.getElementById('r_email').value.trim().length > 0);
+    document.getElementById('r_email').classList.toggle('error', show);
+  }
+
+  function validEmail(e) {
+    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e);
+  }
+
+  // ── Alertas ──
+  function showAlert(msg) {
+    const el = document.getElementById('alertErr');
+    document.getElementById('alertErrMsg').textContent = msg;
+    el.classList.add('show');
+  }
+  function hideAlert() {
+    document.getElementById('alertErr').classList.remove('show');
+  }
+
+  // ── Shake ──
+  function shakeCard() {
+    const card = document.getElementById('regCard');
+    card.style.animation = 'shake 0.4s ease';
+    card.addEventListener('animationend', () => { card.style.animation = ''; }, { once: true });
+  }
+
+  // ── Toggle contraseñas ──
+  function makeToggle(btnId, inputId, iconId) {
+    document.getElementById(btnId).addEventListener('click', () => {
+      const inp  = document.getElementById(inputId);
+      const icon = document.getElementById(iconId);
+      const isPass = inp.type === 'password';
+      inp.type = isPass ? 'text' : 'password';
+      icon.className = isPass ? 'fa-solid fa-eye-slash' : 'fa-solid fa-eye';
+    });
+  }
+  makeToggle('togglePass1', 'r_pass',  'toggleIcon1');
+  makeToggle('togglePass2', 'r_pass2', 'toggleIcon2');
+
+  // ── Fuerza de contraseña ──
+  document.getElementById('r_pass').addEventListener('input', function () {
+    const val = this.value;
+    const score = getStrength(val);
+    const segs  = ['seg1','seg2','seg3','seg4'];
+    const labels = ['', 'Débil', 'Regular', 'Buena', 'Fuerte'];
+    const classes = ['', 'weak', 'fair', 'good', 'strong'];
+
+    segs.forEach((id, i) => {
+      const el = document.getElementById(id);
+      el.className = 'strength-seg';
+      if (i < score) el.classList.add(classes[score]);
+    });
+    document.getElementById('strengthLabel').textContent =
+      val.length === 0 ? 'Ingresa una contraseña' : labels[score];
+  });
+
+  function getStrength(p) {
+    if (p.length === 0) return 0;
+    let s = 0;
+    if (p.length >= 8)              s++;
+    if (/[A-Z]/.test(p))            s++;
+    if (/[0-9]/.test(p))            s++;
+    if (/[^A-Za-z0-9]/.test(p))    s++;
+    return Math.max(1, s);
+  }
+
+  // ── Validación email en tiempo real ──
+  document.getElementById('r_email').addEventListener('blur', function () {
+    if (this.value.trim()) showEmailErr(!validEmail(this.value.trim()));
+  });
+  document.getElementById('r_email').addEventListener('input', function () {
+    if (this.classList.contains('error') && validEmail(this.value.trim())) {
+      showEmailErr(false);
+    }
+  });
+
+  // ── Confirmación de contraseña en tiempo real ──
+  document.getElementById('r_pass2').addEventListener('input', function () {
+    const p1 = document.getElementById('r_pass').value;
+    if (this.value.length > 0) {
+      const match = this.value === p1;
+      document.getElementById('msg_pass').classList.toggle('show', !match);
+      document.getElementById('msg_pass_ok').classList.toggle('show', match);
+    }
+  });
+
+  // ── Avatar selector ──
+  document.getElementById('avatarGrid').addEventListener('click', function (e) {
+    const opt = e.target.closest('.avatar-opt');
+    if (!opt) return;
+    document.querySelectorAll('.avatar-opt').forEach(o => o.classList.remove('selected'));
+    opt.classList.add('selected');
+    selectedAvatar = opt.dataset.av || '📷';
+  });
+
+  // ── Intereses ──
+  document.getElementById('interestGrid').addEventListener('click', function (e) {
+    const chip = e.target.closest('.interest-chip');
+    if (!chip) return;
+    chip.classList.toggle('selected');
+  });
+
+  // ── Registro social ──
+  function socialSignup(provider) {
+    showAlert(`Inicio con ${provider} próximamente disponible. Por ahora usa el formulario.`);
+  }
+
+  // ── Envío final ──
+  function finalSubmit() {
+    const btn = document.getElementById('btnFinal');
+    btn.classList.add('loading');
+
+    // Simular llamada a backend
+    setTimeout(() => {
+      btn.classList.remove('loading');
+
+      // Ocultar card-body y header, mostrar pantalla de éxito
+      document.querySelectorAll('.step-panel').forEach(p => p.style.display = 'none');
+      document.getElementById('alertErr').classList.remove('show');
+      document.querySelector('.reg-card-body').style.padding = '0';
+      document.getElementById('stepsBar').style.display = 'none';
+      document.getElementById('cardHeader').style.display = 'none';
+      document.getElementById('cardFooter').style.display = 'none';
+
+      const nombre = document.getElementById('r_nombre').value.trim() || 'Aventurero';
+      document.getElementById('successName').textContent = nombre;
+      document.getElementById('successScreen').classList.add('show');
+      document.querySelector('.login-link').style.display = 'none';
+
+      // Guardar en sessionStorage (demo)
+      sessionStorage.setItem('userRegistered', '1');
+      sessionStorage.setItem('userName', nombre);
+
+    }, 1500);
+  }
+
+  // ── Limpiar alerta al escribir ──
+  ['r_nombre','r_apellido','r_email','r_pass','r_pass2'].forEach(id => {
+    document.getElementById(id).addEventListener('input', hideAlert);
+  });
+
+  // ── Enter para avanzar ──
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Enter' && currentStep < 3) goStep(currentStep + 1);
+    if (e.key === 'Enter' && currentStep === 3) finalSubmit();
+  });
+
+  // Foco inicial
+  document.getElementById('r_nombre').focus();
+</script>
+
+</body>
+</html>
